@@ -46,7 +46,7 @@ const PIECES = [
     metal: "Fine silver", purity: ".999",
     grams: 55,
     date: "2026-12-20",
-    photo: ""
+    photo: "assets/dragon-fairy-front.webp"
   }
   // ADD NEW PIECES ABOVE THIS LINE (put a comma after the closing brace above)
 ];
@@ -102,8 +102,8 @@ button:disabled{opacity:.5;cursor:default}
 .badge.nf{border-color:#ffffff40;color:#c9ccd1}
 .cert h2{font:400 clamp(1.9rem,8vw,2.5rem)/1.08 'Instrument Serif',Georgia,serif;margin:22px 0 4px}
 .serial{font-size:.8rem;letter-spacing:.2em;color:var(--m);margin:0 0 22px}
-.photo{margin:0 0 22px;border-radius:10px;overflow:hidden;border:1px solid var(--l);aspect-ratio:4/3;background:#08090a}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo{margin:0 0 22px;border-radius:10px;overflow:hidden;border:1px solid var(--l);aspect-ratio:1/1;background:radial-gradient(circle at 50% 42%,#1b1d21,#08090a 72%);display:grid;place-items:center;opacity:0;animation:rise .8s .15s ease forwards}
+.photo img{width:88%;height:88%;object-fit:contain;display:block;filter:drop-shadow(0 14px 22px #000a)}
 dl{margin:0}
 .row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--l);opacity:0;animation:rise .6s ease forwards}
 .row:nth-child(1){animation-delay:.25s}.row:nth-child(2){animation-delay:.33s}.row:nth-child(3){animation-delay:.41s}.row:nth-child(4){animation-delay:.49s}.row:nth-child(5){animation-delay:.57s}
@@ -174,7 +174,7 @@ footer{padding:26px 6vw 40px;color:var(--m);font-size:.8rem;text-align:center;bo
     var badge=p.sample
       ?'<span class="badge sample">'+tick+'Sample record</span>'
       :'<span class="badge">'+tick+'Authenticity verified</span>';
-    var photo=p.photo?'<div class="photo"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="eager"></div>':'';
+    var photo=p.photo?'<div class="photo"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.parentNode.remove()"></div>':'';
     var note=p.sample?'<p class="note">This is a demo entry used to preview the page. It is not a real piece.</p>':'';
     var foot=p.sample?'Demo record':'Confirmed against the Precision Metal Arts piece register';
     return '<article class="cert"><div class="cert-in">'+badge+

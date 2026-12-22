@@ -18,12 +18,12 @@ main,footer{position:relative}main{overflow-x:clip}
 #bar{position:fixed;z-index:5;top:env(safe-area-inset-top,0px);left:0;height:2px;width:100%;background:#fff;transform-origin:0 0}
 .shop{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top,0px));right:4vw;border:1px solid var(--l);border-radius:40px;padding:8px 24px;background:#000a;backdrop-filter:blur(10px)}
 .shop:hover,.btn:hover{background:#fff;color:#000}
-.vfy{position:fixed;z-index:5;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:9px;padding:8px 22px 8px 15px;border:1px solid var(--l);border-radius:40px;background:#000a;backdrop-filter:blur(10px);white-space:nowrap;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.2rem;letter-spacing:.02em;line-height:1.25;transition:background .25s,color .25s}
-.vfy svg{width:16px;height:16px;flex:none;color:#c9d8cf}
-.vfy span{background:linear-gradient(100deg,#8d9199 25%,#fff 45%,#8d9199 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsheen 4.5s ease-in-out infinite}
+.vfy{position:fixed;z-index:5;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:11px;padding:11px 30px 11px 20px;border:1px solid #ffffff44;border-radius:50px;background:#000b;backdrop-filter:blur(10px);white-space:nowrap;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.65rem;letter-spacing:.02em;line-height:1.25;transition:background .25s,color .25s}
+.vfy svg{width:22px;height:22px;flex:none;color:#c9d8cf}
+.vfy span{background:linear-gradient(100deg,#b9bdc4 25%,#fff 45%,#b9bdc4 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsheen 4.5s ease-in-out infinite}
 @keyframes vsheen{0%{background-position:115% 0}55%,100%{background-position:-45% 0}}
 .vfy:hover{background:#fff;color:#000}.vfy:hover svg{color:#000}.vfy:hover span{background:none;color:#000;animation:none}
-@media(max-width:700px){.vfy{top:calc(62px + env(safe-area-inset-top,0px))}}
+@media(max-width:700px){.vfy{top:calc(60px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.vfy span{animation:none}}
 .hero{height:100svh;min-height:560px;display:grid;place-content:center;justify-items:center;position:relative;perspective:1000px}
 .coin{position:relative;width:min(64vw,44svh,430px);aspect-ratio:1;transform-style:preserve-3d}.coin img{position:absolute;inset:0;width:100%}
@@ -122,7 +122,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#f2f0eb}details
 .hero .side span{position:relative;z-index:1;color:#fff;font:400 1.05rem Manrope,sans-serif;text-shadow:0 2px 12px #000}
 @media(min-width:761px){.hero .coin{width:min(42vw,44svh,430px)}}
 @media(max-width:760px){.hero{--w:min(31vw,17svh);--m:4vw}.hero .coin{width:min(60vw,25svh)}.hero .side{padding:10px}.hero .side span{font-size:.85rem}
-.hero .s1,.hero .s2{top:calc(114px + 1svh)}.hero .s3,.hero .s4{top:auto;bottom:calc(72px + 1svh)}}
+.hero .s1,.hero .s2{top:calc(128px + 1svh)}.hero .s3,.hero .s4{top:auto;bottom:calc(72px + 1svh)}}
 html{scrollbar-gutter:stable}
 .card .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000}
 .card .mosaic img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block}
