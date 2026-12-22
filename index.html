@@ -211,11 +211,11 @@ const IMG={f:'data:image/webp;base64,UklGRmDdAQBXRUJQVlA4WAoAAAAQAAAAgwMAKQQAQUx
 all('.dg').forEach(i=>i.src=IMG.f);
 const PAY={0:'https://buy.stripe.com/6oUbJ08iE3NvfJAeKe6J200'},PID={0:'dragon-fairy'},SOLDIDS=new Set(),isSold=i=>!!(PID[i]&&SOLDIDS.has(PID[i])),MAIL='',money=c=>c?'$'+c:'Coming soon';
 const P=[['Dragon Fairy Pendant','1,200','4 in \u00d7 3.5 in','55 g','Solid 999 fine silver','999'],['14K Gold Cuban Link Ring','2,100','Size 8',''],['14K Gold Jesus Piece Pendant','2,200','','10 g'],['14K Gold Nugget Ring','1,400','Size 8',''],['14K Gold Desert Eagle Pendant','','',''],['14K Gold Revolver Pendant','','','']];
-$('#track').innerHTML=P.map((p,i)=>`<a class="card${i?'':' photo'}" href="#piece">${i?'':`<img src="${IMG.f}" alt="">`}<span>${p[0]}<br>${money(p[1])}</span></a>`).join('');
+$('#track').innerHTML=P.map((p,i)=>`<a class="card${i?'':' photo'}" href="#piece">${i?'':`<img src="${IMG.f}" alt="">`}<span>${p[0]}<br>${i?'Coming soon':money(p[1])}</span></a>`).join('');
 let cur=0;const V={Front:IMG.f,'In hand':IMG.h,Back:IMG.b};
 let PH=V;const pick=k=>{$('#view').innerHTML=PH[k]?`<img src="${PH[k]}" alt="${$('#piece h2').textContent}, ${k.toLowerCase()}">`:`Photo coming soon`};
 const fill=a=>{const d=all('#piece dd');a.forEach((v,j)=>{d[j].textContent=v;d[j].hidden=d[j].previousElementSibling.hidden=!v});const sd=d[5],t=sd.textContent;if(t){sd.textContent='';const l=document.createElement('a');l.href='verify.html?id='+encodeURIComponent(t);l.textContent=t;l.title='Verify this piece';sd.appendChild(l)}};
-const show=i=>{PH=i?{}:V;$('#buy').disabled=!PAY[i]||isSold(i);$('#buy').textContent=isSold(i)?'Sold out':PAY[i]?'Buy Now':'Coming soon';$('#msg').textContent='';cur=i;const [n,c,s,w,m='Solid 14K gold',u='14K']=P[i];$('#piece h2').textContent=n;$('#piece h2+p').textContent=money(c);fill([m,u,s,w,'',i?'':'A-1','Insured, signature delivery']);
+const show=i=>{PH=i?{}:V;$('#buy').disabled=!PAY[i]||isSold(i);$('#buy').textContent=isSold(i)?'Sold out':PAY[i]?'Buy Now':'Coming soon';$('#msg').textContent='';cur=i;const [n,c,s,w,m='Solid 14K gold',u='14K']=P[i];$('#piece h2').textContent=n;$('#piece h2+p').textContent=i?'Coming soon':money(c);fill([m,u,s,w,'',i?'':'A-1','Insured, signature delivery']);
 $('#desc').textContent=i?'':'A fairy riding a dragon, cast in solid 999 fine silver.';
 $('#zoom').classList.toggle('photo',!i);$('.views').innerHTML=(i?[]:Object.keys(V)).map(k=>`<button class="btn">${k}</button>`).join('');
 all('.views button').forEach(b=>b.onclick=()=>pick(b.textContent));pick('Front')};
