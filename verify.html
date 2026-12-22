@@ -23,48 +23,30 @@
                 and dashes. Customers can type it with or without dashes
                 or spaces, in any case: "pma-001" = "PMA 001" = "PMA001".
        name     Piece name as shown on the certificate.
-       edition  This piece's number in the run (1, 2, 3 ...).
+       edition  This piece's number in the run (1, 2, 3 ...). Use 0 to hide.
        of       Total pieces in the run. Use 1 and 1 for a one of a kind.
+                Use 0 to hide the Mintage line.
        metal    Metal, for example "Fine silver", "Sterling silver", "Solid gold".
        purity   For example ".999", ".925", "14K", "24K".
        grams    Weight in grams, a number such as 55 (no "g").
        date     Date crafted, written YYYY-MM-DD, for example "2026-12-22".
+                Leave "" to hide the Crafted line.
        photo    Optional. A file in the assets folder, such as
                 "assets/dragon-fairy.webp". Leave "" for no photo.
-       sample   Delete this line on every REAL piece. Entries with
-                sample: true show a SAMPLE badge instead of "verified".
+       sample   Optional. Add  sample: true  (with a comma before it) to a
+                test entry and it shows a SAMPLE badge instead of "verified".
+                Never put it on a real piece.
      ===================================================================== -->
 <script>
 const PIECES = [
   {
-    serial: "SAMPLE-001",
-    name: "Sample Pendant",
-    edition: 1, of: 1,
+    serial: "A-1",
+    name: "Dragon Fairy Pendant",
+    edition: 0, of: 0,          // run size not set yet: the Mintage line stays hidden until you fill these in
     metal: "Fine silver", purity: ".999",
     grams: 55,
-    date: "2026-01-01",
-    photo: "",
-    sample: true
-  },
-  {
-    serial: "SAMPLE-002",
-    name: "Sample Ring",
-    edition: 2, of: 5,
-    metal: "Solid gold", purity: "14K",
-    grams: 12.5,
-    date: "2026-01-01",
-    photo: "",
-    sample: true
-  },
-  {
-    serial: "SAMPLE-003",
-    name: "Sample Chain",
-    edition: 1, of: 3,
-    metal: "Sterling silver", purity: ".925",
-    grams: 30,
-    date: "2026-01-01",
-    photo: "",
-    sample: true
+    date: "",                   // date crafted not set yet: the Crafted line stays hidden until you fill it in
+    photo: ""
   }
   // ADD NEW PIECES ABOVE THIS LINE (put a comma after the closing brace above)
 ];
@@ -198,10 +180,10 @@ footer{padding:26px 6vw 40px;color:var(--m);font-size:.8rem;text-align:center;bo
     return '<article class="cert"><div class="cert-in">'+badge+
       '<h2>'+esc(p.name)+'</h2><p class="serial">'+esc(p.serial)+'</p>'+photo+
       '<dl>'+
-      '<div class="row"><dt>Mintage</dt><dd>'+esc(run(p))+'</dd></div>'+
+      (p.of>0&&p.edition>0?'<div class="row"><dt>Mintage</dt><dd>'+esc(run(p))+'</dd></div>':'')+
       '<div class="row"><dt>Metal</dt><dd>'+esc(p.purity)+' '+esc(p.metal)+'</dd></div>'+
       '<div class="row"><dt>Weight</dt><dd>'+esc(grams(p.grams))+'</dd></div>'+
-      '<div class="row"><dt>Crafted</dt><dd>'+when(p.date)+'</dd></div>'+
+      (p.date?'<div class="row"><dt>Crafted</dt><dd>'+when(p.date)+'</dd></div>':'')+
       '<div class="row"><dt>Maker</dt><dd>Precision Metal Arts</dd></div>'+
       '</dl>'+note+'<p class="foot">'+foot+'</p></div></article>'+
       '<button class="again" type="button" id="again">Verify another piece</button>';
