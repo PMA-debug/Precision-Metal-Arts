@@ -26,6 +26,8 @@ main,footer{position:relative}main{overflow-x:clip}
 @media(max-width:700px){.vfy{top:calc(60px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.vfy span{animation:none}}
 body:has(#piece:not([hidden])) .vfy{display:none}
+.spot{padding:26px 6vw 22px;border-block:1px solid var(--l);text-align:center;background:#000;position:relative;z-index:1}.spin{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:14px 46px}.spin>div{display:flex;align-items:baseline;gap:10px}.spin span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}.spin b{font:400 clamp(1.8rem,5.5vw,2.5rem)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}.spin em{font-style:normal;color:var(--m);font-size:.85rem}.live{display:inline-flex;align-items:center;gap:9px}.live i{width:7px;height:7px;border-radius:50%;background:#c9d8cf;animation:lp 2.4s infinite}@keyframes lp{0%{box-shadow:0 0 0 0 #c9d8cf88}70%,100%{box-shadow:0 0 0 8px #c9d8cf00}}.spot p{margin:14px 0 0;font-size:.72rem;color:#81858c}.spot p a{text-decoration:underline;text-underline-offset:3px}@media(max-width:560px){.spin{gap:10px 30px}.spin .live{flex-basis:100%;justify-content:center}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+
 .soonfig{margin:0;position:relative;aspect-ratio:4/5;max-height:560px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--l);background:#000}.soonfig img{width:100%;height:100%;object-fit:cover;display:block}.soonfig:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000d)}.soonfig figcaption{position:absolute;left:20px;bottom:16px;z-index:1;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.9rem}
 .mgrid .eye{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--m);margin:0 0 14px}.soonl{list-style:none;margin:28px 0 0;padding:0}.soonl li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--l);font-size:1.45rem;line-height:1.15}.soonl li:last-child{border-bottom:1px solid var(--l)}.soonl em{font-style:normal;font-family:Manrope,system-ui,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--m);white-space:nowrap}@media(max-width:480px){.soonl li{font-size:1.25rem}}
 
@@ -156,6 +158,7 @@ html{scrollbar-gutter:stable}
 <div class="coin" role="img" aria-label="Precision Metal Arts logo"></div>
 <h1 aria-label="Cast by hand.">Cast by hand.</h1>
 </section>
+<section class="spot" id="spot" aria-label="Live gold and silver spot prices" hidden><div class="spin"><span class="live"><i></i>Live spot</span><div data-k="gold"><span>Gold</span><b>-</b><em>/ oz</em></div><div data-k="silver"><span>Silver</span><b>-</b><em>/ oz</em></div></div><p>Indicative prices from <a href="https://xaus.com" target="_blank" rel="noopener">xaus.com</a>. Not a quote.</p></section>
 <section class="drop"><img class="dg" id="hero-dg" alt="Silver pendant of a fairy riding a dragon"><h2>Dragon Fairy</h2><p>999 fine silver, 55 g. $1,200</p><a class="btn" href="#piece" data-new>View piece</a></section>
 
 <section class="glide" id="shop"><div class="stick"><h2>Collector pieces</h2><div class="tabs" role="group" aria-label="Collection"><button aria-pressed="true" data-k="a">Available</button><button aria-pressed="false" data-k="s">Sold out</button></div><div id="track"></div></div></section>
@@ -385,6 +388,14 @@ fetch('/api/availability').then(r=>r.ok&&(r.headers.get('content-type')||'').inc
   Object.entries(PID).forEach(([i,id])=>{if(d.sold.includes(id)){SOLDIDS.add(id);const sp=av[i]&&av[i].querySelector('span');if(sp)sp.innerHTML=P[i][0]+'<br>Sold out'}});
   if(cur>=0)show(cur);
 }).catch(()=>{});
+})();
+</script>
+
+<script>
+(function(){var el=document.getElementById('spot');if(!el)return;var f=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function set(k,v){var b=el.querySelector('[data-k='+k+']');if(!b)return;b.hidden=!(v>0);if(v>0)b.querySelector('b').textContent=f.format(v)}
+function load(){fetch('/api/spot',{headers:{accept:'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!(d.gold>0||d.silver>0))return;set('gold',d.gold);set('silver',d.silver);el.hidden=false}).catch(function(){})}
+load();setInterval(function(){if(!document.hidden)load()},60000);
 })();
 </script>
 </body></html>
