@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test test/api.test.js test/spot.test.js" }
+  "scripts": { "test": "node --test test/api.test.js test/spot.test.js test/subscribe.test.js" }
 }

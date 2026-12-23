@@ -26,6 +26,7 @@ main,footer{position:relative}main{overflow-x:clip}
 @media(max-width:700px){.vfy{top:calc(60px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.vfy span{animation:none}}
 body:has(#piece:not([hidden])) .vfy{display:none}
+.end .sub{color:var(--m);margin:0 0 18px;max-width:30em;text-align:center}
 .spot{padding:26px 6vw 22px;border-block:1px solid var(--l);text-align:center;background:#000;position:relative;z-index:1}.spin{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:14px 46px}.spin>div{display:flex;align-items:baseline;gap:10px}.spin span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}.spin b{font:400 clamp(1.8rem,5.5vw,2.5rem)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}.spin em{font-style:normal;color:var(--m);font-size:.85rem}.live{display:inline-flex;align-items:center;gap:9px}.live i{width:7px;height:7px;border-radius:50%;background:#c9d8cf;animation:lp 2.4s infinite}@keyframes lp{0%{box-shadow:0 0 0 0 #c9d8cf88}70%,100%{box-shadow:0 0 0 8px #c9d8cf00}}.spot p{margin:14px 0 0;font-size:.72rem;color:#81858c}.spot p a{text-decoration:underline;text-underline-offset:3px}@media(max-width:560px){.spin{gap:10px 30px}.spin .live{flex-basis:100%;justify-content:center}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
 
 .soonfig{margin:0;position:relative;aspect-ratio:4/5;max-height:560px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--l);background:#000}.soonfig img{width:100%;height:100%;object-fit:cover;display:block}.soonfig:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000d)}.soonfig figcaption{position:absolute;left:20px;bottom:16px;z-index:1;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.9rem}
@@ -162,7 +163,7 @@ html{scrollbar-gutter:stable}
 <section class="drop"><img class="dg" id="hero-dg" alt="Silver pendant of a fairy riding a dragon"><h2>Dragon Fairy</h2><p>999 fine silver, 55 g. $1,200</p><a class="btn" href="#piece" data-new>View piece</a></section>
 
 <section class="glide" id="shop"><div class="stick"><h2>Collector pieces</h2><div class="tabs" role="group" aria-label="Collection"><button aria-pressed="true" data-k="a">Available</button><button aria-pressed="false" data-k="s">Sold out</button></div><div id="track"></div></div></section>
-<section class="pad" id="soon" aria-label="Pieces in progress"><div class="mgrid"><figure class="soonfig rv"><img src="assets/on-the-bench.webp" alt="Two freshly cast silver figures held in a hand, next to a skull ring" loading="lazy"><figcaption>Coming soon</figcaption></figure><div class="rv" style="transition-delay:.12s"><p class="eye">Working on right now</p><h2>On the bench</h2><p>New pieces, cast by hand and on their way.</p><ul class="soonl"><li><span class="serif">14K Gold Cuban Link Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Jesus Piece Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Nugget Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Desert Eagle Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Revolver Pendant</span><em>Coming soon</em></li></ul></div></div></section>
+<section class="pad" id="soon" aria-label="Pieces in progress"><div class="mgrid"><figure class="soonfig rv"><img src="assets/on-the-bench.webp" alt="Two freshly cast silver figures held in a hand, next to a skull ring" loading="lazy"><figcaption>Coming soon</figcaption></figure><div class="rv" style="transition-delay:.12s"><p class="eye">Working on right now</p><h2>On the bench</h2><p>New pieces, cast by hand and on their way.</p><a class="btn" href="#join" style="display:inline-block;margin-top:22px">Get notified</a><ul class="soonl"><li><span class="serif">14K Gold Cuban Link Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Jesus Piece Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Nugget Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Desert Eagle Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Revolver Pendant</span><em>Coming soon</em></li></ul></div></div></section>
 <section class="crafts" id="craft" aria-label="The craft"><h2 class="rv">The craft</h2><div class="stages">
 <figure class="rv"><img src="assets/craft-1.webp" alt="Step 1, melt: gold glowing in the induction furnace" loading="lazy"><figcaption><b>1</b>Melt</figcaption></figure>
 <figure class="rv" style="transition-delay:.12s"><img src="assets/craft-2.webp" alt="Step 2, cast: the crucible held in tongs" loading="lazy"><figcaption><b>2</b>Cast</figcaption></figure>
@@ -183,7 +184,7 @@ html{scrollbar-gutter:stable}
 <details><summary>Sizing</summary>Rings are cast in the size shown on each piece's page. Pendants list their dimensions in inches, so you can see exactly how big they are before you buy. If a ring does not fit, it is covered by our free 30-day returns.</details></div>
 <form class="rv cform" id="cform"><h3 class="serif">Problem with an order?</h3><input aria-label="Name" placeholder="Name" required><input type="email" aria-label="Email" placeholder="Email" required><input aria-label="Order number" placeholder="Order number"><textarea aria-label="Message" placeholder="What went wrong?" required></textarea><button class="btn" style="justify-self:start">Send</button><p role="status"></p></form></section>
 <section class="end" id="join"><video class="fl" src="assets/first-look.mp4" muted loop playsinline preload="metadata" aria-label="New resin prints, ready to be cast"></video><h2>First look.</h2>
-<form id="signup"><input type="email" required placeholder="Email address" aria-label="Email address"> <button class="btn">Join</button><p role="status"></p></form></section>
+<p class="sub">Be the first to know when a new piece goes live. Unsubscribe any time.</p><form id="signup" novalidate><input type="email" name="email" required autocomplete="email" placeholder="Email address" aria-label="Email address"> <button class="btn">Join</button><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><p role="status" aria-live="polite"></p></form></section>
 </div>
 <article id="piece" hidden>
 <div><button id="zoom" class="card" style="width:100%" aria-label="Zoom photo"><span id="view"></span></button>
@@ -302,7 +303,15 @@ addEventListener('resize',()=>{if(crOn&&!crBusy)crLayout()});
 $('.s3').addEventListener('click',e=>{e.preventDefault();crOpen('hero')});
 all('.stages figure').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open the four craft steps full page');f.addEventListener('click',()=>crOpen('sec'));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crOpen('sec')}})});
 $('#buy').onclick=()=>{if(window.pmaCheckout&&PID[cur])pmaCheckout(cur);else if(PAY[cur])location.assign(PAY[cur]);else $('#msg').textContent='Checkout for this piece opens soon.'};
-$('#signup').onsubmit=e=>{e.preventDefault();const f=e.target;mailTo(f,'Early access','Please add me to the early-access list: '+f.querySelector('input').value)};
+$('#signup').onsubmit=async e=>{e.preventDefault();const f=e.target,m=f.querySelector('p'),b=f.querySelector('button'),em=f.elements.email.value.trim();
+if(!em){m.textContent='Please enter your email address.';f.elements.email.focus();return}
+b.disabled=true;m.textContent='One moment...';
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.elements.website.value})});
+let d={};try{d=await r.json()}catch(_){}
+if(r.ok&&d.ok){m.textContent=d.message||"You're on the list. Thank you.";f.elements.email.value=''}
+else m.textContent=d.error||'Signup is not available right now.'}
+catch(_){m.textContent='We could not sign you up just now. Please try again in a moment.'}
+b.disabled=false};
 </script>
 <script>
 (()=>{
