@@ -43,7 +43,8 @@ export default async function handler(req, res) {
       const pending = String(j.subscriber_type || '').toLowerCase() === 'unactivated';
       return res.status(200).json({
         ok: true,
-        message: pending ? 'Thank you. Check your email to confirm your spot.' : "You're on the list. Thank you.",
+        pending,
+        message: pending ? 'Thank you. One last step: check your inbox and tap Verify email.' : "You're on the list. Thank you.",
       });
     }
     if ((r.status === 400 || r.status === 409) && /already|exist/i.test(text)) {

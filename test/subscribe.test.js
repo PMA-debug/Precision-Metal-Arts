@@ -31,7 +31,7 @@ test('success sends email_address with a Token header', async () => {
 });
 test('unconfirmed subscriber is told to check email', async () => {
   globalThis.fetch = reply(201, { subscriber_type: 'unactivated' });
-  const r = mk(); await handler({ method: 'POST', body: { email: 'a@b.com' } }, r); assert.match(r.out.message, /confirm/);
+  const r = mk(); await handler({ method: 'POST', body: { email: 'a@b.com' } }, r); assert.equal(r.out.pending, true); assert.match(r.out.message, /Verify email/);
 });
 test('duplicate signups read as success', async () => {
   globalThis.fetch = reply(400, { code: 'email_already_exists', detail: 'This email is already subscribed.' });

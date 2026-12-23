@@ -26,7 +26,16 @@ main,footer{position:relative}main{overflow-x:clip}
 @media(max-width:700px){.vfy{top:calc(60px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.vfy span{animation:none}}
 body:has(#piece:not([hidden])) .vfy{display:none}
-.end .sub{color:var(--m);margin:0 0 18px;max-width:30em;text-align:center}
+.end .sub{color:var(--m);margin:0 0 18px;max-width:30em;text-align:center;font-size:1.05rem}
+#signup{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:16px 18px;width:min(calc(100% - 40px),600px);margin:0 auto;position:relative}.end{padding-bottom:150px}
+#signup input[name=email]{flex:1 1 280px;min-width:0;font-size:1.3rem;padding:16px 8px;border-bottom:2px solid #fffa}
+#signup input[name=email]::placeholder{color:#a9adb4;opacity:1}
+#signup .btn{font-size:1.1rem;padding:17px 44px;border-width:2px}
+#signup p{flex-basis:100%;margin:8px 0 0;text-align:center;font-size:1.1rem;line-height:1.55;font-weight:400;color:#fff;min-height:1.55em}
+#signup p strong{display:block;font-size:1.3rem;font-weight:600;margin-bottom:4px}
+#signup p span{display:block;color:#dfe2e7;max-width:28em;margin:0 auto}
+@media(max-width:560px){#signup .btn{flex:1 1 100%}}
+
 .spot{padding:26px 6vw 22px;border-block:1px solid var(--l);text-align:center;background:#000;position:relative;z-index:1}.spin{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:14px 46px}.spin>div{display:flex;align-items:baseline;gap:10px}.spin span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}.spin b{font:400 clamp(1.8rem,5.5vw,2.5rem)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}.spin em{font-style:normal;color:var(--m);font-size:.85rem}.live{display:inline-flex;align-items:center;gap:9px}.live i{width:7px;height:7px;border-radius:50%;background:#c9d8cf;animation:lp 2.4s infinite}@keyframes lp{0%{box-shadow:0 0 0 0 #c9d8cf88}70%,100%{box-shadow:0 0 0 8px #c9d8cf00}}.spot p{margin:14px 0 0;font-size:.72rem;color:#81858c}.spot p a{text-decoration:underline;text-underline-offset:3px}@media(max-width:560px){.spin{gap:10px 30px}.spin .live{flex-basis:100%;justify-content:center}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
 
 .soonfig{margin:0;position:relative;aspect-ratio:4/5;max-height:560px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--l);background:#000}.soonfig img{width:100%;height:100%;object-fit:cover;display:block}.soonfig:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000d)}.soonfig figcaption{position:absolute;left:20px;bottom:16px;z-index:1;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.9rem}
@@ -308,7 +317,7 @@ if(!em){m.textContent='Please enter your email address.';f.elements.email.focus(
 b.disabled=true;m.textContent='One moment...';
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.elements.website.value})});
 let d={};try{d=await r.json()}catch(_){}
-if(r.ok&&d.ok){m.textContent=d.message||"You're on the list. Thank you.";f.elements.email.value=''}
+if(r.ok&&d.ok){m.replaceChildren();if(d.pending){const s=document.createElement('strong'),t=document.createElement('span');s.textContent='Almost there. Please check your inbox.';t.textContent='Tap Verify email in the message we just sent so you never miss a new piece. Can\u2019t find it? Check your spam or promotions folder.';m.append(s,t)}else m.textContent=d.message||"You're on the list. Thank you.";f.elements.email.value='';f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
 else m.textContent=d.error||'Signup is not available right now.'}
 catch(_){m.textContent='We could not sign you up just now. Please try again in a moment.'}
 b.disabled=false};
