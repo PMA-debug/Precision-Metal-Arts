@@ -7,6 +7,11 @@ export const CATALOG = {
     price: 120000,
     description: 'Solid 999 fine silver, 55 g, 4 in x 3.5 in. Certificate of authenticity included.',
   },
+  'santa-hat-figure-2': {
+    name: 'Santa Hat Figure (2 of 2)',
+    price: 99900,
+    description: 'Solid 999 fine silver. One of a pair. Certificate of authenticity included.',
+  },
 };
 
 export const SHIPPING = {

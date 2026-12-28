@@ -73,7 +73,7 @@ test('refunded sales do not count as sold', async () => {
   assert.deepEqual(res.out.sold, []);
   searchResult = [{ id: 'pi_1', created: 100, latest_charge: { refunded: false } }];
   const r2 = mkRes(); await avail({ method: 'GET' }, r2);
-  assert.deepEqual(r2.out.sold, ['dragon-fairy']);
+  assert.deepEqual(r2.out.sold, ['dragon-fairy', 'santa-hat-figure-2']); // the mock reports a paid sale for every piece
 });
 
 test('session status returns only safe fields and rejects bad ids', async () => {
