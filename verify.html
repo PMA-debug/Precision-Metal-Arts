@@ -33,6 +33,8 @@
                 Leave "" to hide the Crafted line.
        photo    Optional. A file in the assets folder, such as
                 "assets/dragon-fairy.webp". Leave "" for no photo.
+       note     Optional. A short line shown under the details, for example
+                "Given away live on Whatnot on December 26, 2026."
        sample   Optional. Add  sample: true  (with a comma before it) to a
                 test entry and it shows a SAMPLE badge instead of "verified".
                 Never put it on a real piece.
@@ -119,6 +121,16 @@ const PIECES = [
     grams: 0,
     date: "",
     photo: ""
+  },
+  {
+    serial: "A-10",
+    name: "14K Gold Revolver",
+    edition: 0, of: 0,
+    metal: "Gold", purity: "14K",
+    grams: 6,
+    date: "",
+    photo: "",
+    note: "Given away live on Whatnot on December 26, 2026."
   }
   // ADD NEW PIECES ABOVE THIS LINE (put a comma after the closing brace above)
 ];
@@ -247,7 +259,7 @@ footer{padding:26px 6vw 40px;color:var(--m);font-size:.8rem;text-align:center;bo
       ?'<span class="badge sample">'+tick+'Sample record</span>'
       :'<span class="badge">'+tick+'Authenticity verified</span>';
     var photo=p.photo?'<div class="photo"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.parentNode.remove()"></div>':'';
-    var note=p.sample?'<p class="note">This is a demo entry used to preview the page. It is not a real piece.</p>':'';
+    var note=p.sample?'<p class="note">This is a demo entry used to preview the page. It is not a real piece.</p>':(p.note?'<p class="note">'+esc(p.note)+'</p>':'');
     var foot=p.sample?'Demo record':'Confirmed against the Precision Metal Arts piece register';
     return '<article class="cert"><div class="cert-in">'+badge+
       '<h2>'+esc(p.name)+'</h2><p class="serial">'+esc(p.serial)+'</p>'+photo+

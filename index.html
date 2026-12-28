@@ -26,6 +26,16 @@ main,footer{position:relative}main{overflow-x:clip}
 @media(max-width:700px){.vfy{top:calc(60px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.vfy span{animation:none}}
 body:has(#piece:not([hidden])) .vfy{display:none}
+
+.gv{text-align:center}.gv .eye{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--m);margin:0 0 14px}.gv>p{color:var(--m);max-width:34em;margin:14px auto 0}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,420px));justify-content:center;gap:24px;margin-top:40px;text-align:left}
+.gcard{border:1px solid var(--l);border-radius:18px;padding:30px 28px;background:linear-gradient(180deg,#0c0d0f,#050506)}
+.gcard figure{margin:-30px -28px 24px;aspect-ratio:1/1;overflow:hidden;border-radius:18px 18px 0 0}.gcard figure img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .tag{font:600 .7rem Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--m);margin:0 0 10px}
+.gcard h3{font:400 clamp(1.7rem,5vw,2.1rem)/1.1 'Instrument Serif',serif;margin:0 0 20px}
+.gcard dl{display:block;margin:0 0 24px;width:auto}.gcard dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--l)}.gcard dl div:last-child{border-bottom:1px solid var(--l)}
+.gcard dt{color:var(--m);font-size:.85rem}.gcard dd{margin:0;font-weight:600;text-align:right}.gcard dd{white-space:nowrap}.gcard dt{flex:1}.gcard dd.sn{letter-spacing:.14em}
+.gcard .btn{display:block;text-align:center;text-decoration:none}
 .end .sub{color:var(--m);margin:0 0 18px;max-width:30em;text-align:center;font-size:1.05rem}
 #signup{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:16px 18px;width:min(calc(100% - 40px),600px);margin:0 auto;position:relative}.end{padding-bottom:150px}
 #signup input[name=email]{flex:1 1 280px;min-width:0;font-size:1.3rem;padding:16px 8px;border-bottom:2px solid #fffa}
@@ -173,6 +183,7 @@ html{scrollbar-gutter:stable}
 
 <section class="glide" id="shop"><div class="stick"><h2>Collector pieces</h2><div class="tabs" role="group" aria-label="Collection"><button aria-pressed="true" data-k="a">Available</button><button aria-pressed="false" data-k="s">Sold out</button></div><div id="track"></div></div></section>
 <section class="pad" id="soon" aria-label="Pieces in progress"><div class="mgrid"><figure class="soonfig rv"><img src="assets/on-the-bench.webp" alt="Two freshly cast silver figures held in a hand, next to a skull ring" loading="lazy"><figcaption>Coming soon</figcaption></figure><div class="rv" style="transition-delay:.12s"><p class="eye">Working on right now</p><h2>On the bench</h2><p>New pieces, cast by hand and on their way.</p><a class="btn" href="#join" style="display:inline-block;margin-top:22px">Get notified</a><ul class="soonl"><li><span class="serif">14K Gold Cuban Link Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Jesus Piece Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Nugget Ring</span><em>Coming soon</em></li><li><span class="serif">14K Gold Desert Eagle Pendant</span><em>Coming soon</em></li><li><span class="serif">14K Gold Revolver Pendant</span><em>Coming soon</em></li></ul></div></div></section>
+<section class="pad gv" id="given" aria-label="Whatnot giveaways"><p class="eye rv">Given away live</p><h2 class="rv">Whatnot giveaways</h2><p class="rv">Pieces we gift to our community during live shows. Every one is logged in our register and can be verified.</p><div class="gcards"><article class="gcard rv"><p class="tag">Given away &middot; December 26, 2026</p><h3>14K Gold Revolver</h3><dl><div><dt>Metal</dt><dd>14K gold</dd></div><div><dt>Weight</dt><dd>6 g</dd></div><div><dt>Value</dt><dd>$600</dd></div><div><dt>Verification code</dt><dd class="sn">A-10</dd></div></dl><a class="btn" href="verify.html?id=A-10">Verify this piece</a></article></div></section>
 <section class="crafts" id="craft" aria-label="The craft"><h2 class="rv">The craft</h2><div class="stages">
 <figure class="rv"><img src="assets/craft-1.webp" alt="Step 1, melt: gold glowing in the induction furnace" loading="lazy"><figcaption><b>1</b>Melt</figcaption></figure>
 <figure class="rv" style="transition-delay:.12s"><img src="assets/craft-2.webp" alt="Step 2, cast: the crucible held in tongs" loading="lazy"><figcaption><b>2</b>Cast</figcaption></figure>
