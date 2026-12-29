@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/santa-hat-figure", "destination": "/santa-hat-figure.html" }
+  ]
+}
