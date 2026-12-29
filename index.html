@@ -16,9 +16,9 @@ a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid #fff;outli
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main,footer{position:relative}main{overflow-x:clip}
 #bar{position:fixed;z-index:5;top:env(safe-area-inset-top,0px);left:0;height:2px;width:100%;background:#fff;transform-origin:0 0}
-.shop{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top,0px));right:4vw;border:1px solid var(--l);border-radius:40px;padding:8px 24px;background:#000a;backdrop-filter:blur(10px)}
+.shop{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top,0px));right:4vw;border:1px solid var(--l);border-radius:40px;padding:8px 24px;background:#000d}
 .shop:hover,.btn:hover{background:#fff;color:#000}
-.vfy{position:fixed;z-index:5;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:11px;padding:11px 30px 11px 20px;border:1px solid #ffffff44;border-radius:50px;background:#000b;backdrop-filter:blur(10px);white-space:nowrap;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.65rem;letter-spacing:.02em;line-height:1.25;transition:background .25s,color .25s}
+.vfy{position:fixed;z-index:5;left:50%;translate:-50% 0;top:calc(14px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:11px;padding:11px 30px 11px 20px;border:1px solid #ffffff44;border-radius:50px;background:#000d;white-space:nowrap;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.65rem;letter-spacing:.02em;line-height:1.25;transition:background .25s,color .25s}
 .vfy svg{width:22px;height:22px;flex:none;color:#c9d8cf}
 .vfy span{background:linear-gradient(100deg,#b9bdc4 25%,#fff 45%,#b9bdc4 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsheen 4.5s ease-in-out infinite}
 @keyframes vsheen{0%{background-position:115% 0}55%,100%{background-position:-45% 0}}
@@ -91,7 +91,7 @@ h1{position:relative;z-index:2}.name{position:fixed;z-index:5;left:4vw;top:calc(
 .sold span{position:relative;z-index:1;color:#fff;text-shadow:0 2px 12px #000}.sold b{position:absolute;z-index:1;top:14px;left:14px;font:600 .68rem Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1px solid #fff7;border-radius:20px;padding:3px 10px;color:#fff}
 @media(max-width:760px){.hero h1{font-size:13vw}}
 @media(prefers-reduced-motion:reduce){#loader,canvas,#bar{display:none}*{animation:none!important;transition:none!important}.words,.glide,.craft{height:auto}.stick{position:static;height:auto;padding:60px 0}#track{flex-wrap:wrap;padding:0 6vw}.step{position:static;clip-path:none}}
-.dock{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:5px;border:1px solid var(--l);border-radius:40px;background:#000b;backdrop-filter:blur(10px);animation:fade 1s 2s backwards}.dock a{padding:7px 14px;border-radius:30px;font-size:.78rem;letter-spacing:.04em;transition:.25s}.dock a:hover{background:#fff;color:#000}footer{padding-bottom:90px}
+.dock{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:5px;border:1px solid var(--l);border-radius:40px;background:#000d;animation:fade 1s 2s backwards}.dock a{padding:7px 14px;border-radius:30px;font-size:.78rem;letter-spacing:.04em;transition:.25s}.dock a:hover{background:#fff;color:#000}footer{padding-bottom:90px}
 #co,#thx{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end;background:#000b;backdrop-filter:blur(8px)}
 #co[hidden],#thx[hidden]{display:none}
 #co .pnl{width:min(480px,100vw);height:100%;overflow:auto;background:#050505;border-left:1px solid var(--l);padding:calc(22px + env(safe-area-inset-top,0px)) 26px calc(34px + env(safe-area-inset-bottom,0px));animation:cin .45s cubic-bezier(.2,.8,.2,1)}
@@ -171,10 +171,10 @@ html{scrollbar-gutter:stable}
 <main>
 <div id="home">
 <section class="hero">
-<a class="card photo side s1" href="#" data-lb="assets/best-piece.mp4" aria-label="Best piece, watch full screen"><video muted loop autoplay playsinline preload="auto" src="assets/best-piece.mp4" aria-hidden="true"></video><span>Best piece</span></a>
+<a class="card photo side s1" href="#" data-lb="assets/best-piece.mp4" aria-label="Best piece, watch full screen"><video muted loop playsinline preload="none" src="assets/best-piece.mp4" aria-hidden="true"></video><span>Best piece</span></a>
 <a class="card photo side s2" href="#piece" data-new><img class="dg" alt="Dragon Fairy pendant"><span>New</span></a>
 <a class="card photo side s3" href="#craft" aria-label="The craft: open the four steps full page"><div class="mosaic" aria-hidden="true"><img src="assets/craft-1.webp" alt=""><img src="assets/craft-2.webp" alt=""><img src="assets/craft-3.webp" alt=""><img src="assets/craft-4.webp" alt=""></div><span>The craft</span></a>
-<a class="card photo side s4" href="#" data-lb="assets/first-look.mp4" aria-label="First look, watch full screen"><video muted loop autoplay playsinline preload="auto" src="assets/first-look.mp4" aria-hidden="true"></video><span>First look</span></a>
+<a class="card photo side s4" href="#" data-lb="assets/first-look.mp4" aria-label="First look, watch full screen"><video muted loop playsinline preload="none" src="assets/first-look.mp4" aria-hidden="true"></video><span>First look</span></a>
 <div class="coin" role="img" aria-label="Precision Metal Arts logo"></div>
 <h1 aria-label="Cast by hand.">Cast by hand.</h1>
 </section>
@@ -195,7 +195,7 @@ html{scrollbar-gutter:stable}
 <div class="rv" style="transition-delay:.2s"><h3 class="serif">Insured</h3><p>Signature delivery on every order</p></div>
 <div class="rv" style="transition-delay:.25s"><h3 class="serif">Free returns</h3><p>Within 30 days</p></div>
 <a class="rv" style="transition-delay:.3s" href="https://www.etsy.com/shop/PrecisionMetalArtsUS" target="_blank" rel="noopener"><h3 class="serif">4.5 / 5</h3><p>Rated on Etsy</p><svg class="stars" viewBox="0 0 120 22" aria-hidden="true" focusable="false"><defs><linearGradient id="slv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".3" stop-color="#a9aeb6"/><stop offset=".52" stop-color="#f0f2f4"/><stop offset=".78" stop-color="#8b9199"/><stop offset="1" stop-color="#d5d9de"/></linearGradient><clipPath id="c45"><rect width="107" height="22"/></clipPath><path id="st" d="M11 1.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L11 16.4l-6.1 3.4 1.4-6.8L1.2 8.3l6.9-.8z"/></defs><g fill="#2a2d31"><use href="#st" x="0"/><use href="#st" x="24"/><use href="#st" x="48"/><use href="#st" x="72"/><use href="#st" x="96"/></g><g fill="url(#slv)" stroke="#ffffff" stroke-opacity=".55" stroke-width=".5" stroke-linejoin="round" clip-path="url(#c45)"><use href="#st" x="0"/><use href="#st" x="24"/><use href="#st" x="48"/><use href="#st" x="72"/><use href="#st" x="96"/></g></svg></a></div></section>
-<section class="pad"><div class="mgrid"><div class="card rv mk" style="min-height:380px"><video src="assets/casting.mp4" muted loop autoplay playsinline preload="metadata" aria-label="Casting a piece from start to finish"></video></div><div class="rv"><h2>The maker</h2><p>Casting is all I think about. I left college to do it full time, every day.</p><p class="serif" style="font-size:1.8rem;color:#f2f0eb">Made in Texas.</p></div></div></section>
+<section class="pad"><div class="mgrid"><div class="card rv mk" style="min-height:380px"><video src="assets/casting.mp4" muted loop playsinline preload="none" aria-label="Casting a piece from start to finish"></video></div><div class="rv"><h2>The maker</h2><p>Casting is all I think about. I left college to do it full time, every day.</p><p class="serif" style="font-size:1.8rem;color:#f2f0eb">Made in Texas.</p></div></div></section>
 <section class="pad faq" id="faq"><h2 class="rv">Questions</h2><div class="rv">
 <details><summary>Shipping</summary>Every order ships insured, with signature delivery. Tracking is emailed as soon as your piece ships, and the countries we ship to are listed at checkout. <a href="shipping.html">Shipping policy</a></details>
 <details><summary>Insurance</summary>Every order ships insured with signature delivery, so a package that is lost or damaged in transit is covered. If anything goes wrong, use the form below and we will take care of it.</details>
@@ -253,20 +253,21 @@ const ST=['Melt','Cast','Reveal','Weigh'];
 all('.fl').forEach(v=>{if(calm){v.removeAttribute('autoplay');v.pause()}else new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v)});
 let mx=0,my=0,sy=scrollY;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}});
-const cv=$('#fx'),x=cv.getContext('2d'),dots=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*1.5+.3]);
+const cv=$('#fx'),x=cv.getContext('2d'),dots=Array.from({length:innerWidth<700?30:60},()=>[Math.random(),Math.random(),Math.random()*1.5+.3]);
 function size(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',size);size();
 const prog=el=>clamp((sy-el.offsetTop)/(el.offsetHeight-innerHeight));
+const coins=all('.coin'),sides=all('.side'),bar=$('#bar'),hdg=$('#hero-dg'),homeEl=$('#home');
 function frame(){const old=sy;sy+=(scrollY-sy)*.09;const v=Math.abs(sy-old),W=cv.width,H=cv.height;
 x.clearRect(0,0,W,H);x.strokeStyle='#dfe4ea';x.lineCap='round';
 for(const d of dots){d[1]=(d[1]-.0004-v*.00006+1)%1;x.globalAlpha=d[1]*.6;x.lineWidth=d[2];x.beginPath();x.moveTo(d[0]*W,d[1]*H);x.lineTo(d[0]*W,d[1]*H+.1+v*1.5);x.stroke()}
-$('#bar').style.transform=`scaleX(${clamp(sy/(document.body.scrollHeight-innerHeight||1))})`;
-if(!$('#home').hidden){const [a,b]=all('.coin'),q=clamp(sy/innerHeight);
+bar.style.transform=`scaleX(${clamp(sy/(document.body.scrollHeight-innerHeight||1))})`;
+if(!homeEl.hidden){const [a,b]=coins,q=clamp(sy/innerHeight);
 a.style.transform=`translateY(${q*80}px) scale(${1+q*.4}) rotateY(${sy*.4+mx*30}deg) rotateX(${-my*20}deg)`;
-all('.side').forEach((t,i)=>{const d=i%2?1:-1;t.style.transform=`translate(${d*q*25}vw,${(i<2?-1:1)*q*120}px) rotateY(${-d*q*50}deg)`});
+sides.forEach((t,i)=>{const d=i%2?1:-1;t.style.transform=`translate(${d*q*25}vw,${(i<2?-1:1)*q*120}px) rotateY(${-d*q*50}deg)`});
 
 
 
-const n=$('#hero-dg'),r=n.parentNode.getBoundingClientRect(),o=Math.max(-1,Math.min(1,r.top/innerHeight));n.style.transform=`translateY(${Math.sin(Date.now()/900)*10}px) rotateY(${o*55}deg) scale(${1-Math.abs(o)*.3})`;
+const n=hdg,r=n.parentNode.getBoundingClientRect(),o=Math.max(-1,Math.min(1,r.top/innerHeight));n.style.transform=`translateY(${Math.sin(Date.now()/900)*10}px) rotateY(${o*55}deg) scale(${1-Math.abs(o)*.3})`;
 }
 requestAnimationFrame(frame)}
 if(!calm)frame();
@@ -296,7 +297,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const mailTo=(f,subj,body)=>{const m=f.querySelector('p');if(!MAIL){m.textContent='Messaging is not connected yet.';return}m.textContent='Opening your email app...';location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)};
 $('#cform').onsubmit=e=>{e.preventDefault();const f=e.target,v=[...f.elements].filter(x=>x.name!==undefined&&x.tagName!=='BUTTON').map(x=>(x.getAttribute('aria-label')||'')+': '+x.value);mailTo(f,'Order problem',v.join('\n'))};
 const lbx=$('#lb'),lbv=$('#lbv'),closeLb=()=>{lbx.hidden=true;lbv.pause();lbv.removeAttribute('src');lbv.load()};
-all('.card video').forEach(v=>calm?(v.removeAttribute('autoplay'),v.pause()):v.play().catch(()=>{}));
+all('video:not(#lbv):not(.fl)').forEach(v=>{if(calm){v.pause()}else new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'120px'}).observe(v)});
 all('[data-lb]').forEach(a=>a.onclick=e=>{e.preventDefault();lbv.src=a.dataset.lb;lbx.hidden=false;lbv.play().catch(()=>{lbv.muted=true;lbv.play()});lbx.querySelector('button').focus()});
 lbx.onclick=e=>{if(e.target!==lbv)closeLb()};addEventListener('keydown',e=>e.key==='Escape'&&closeLb());
 const crO=document.createElement('div');crO.id='cr';crO.hidden=true;crO.setAttribute('role','dialog');crO.setAttribute('aria-modal','true');crO.setAttribute('aria-label','The craft, four steps');
