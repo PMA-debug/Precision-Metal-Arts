@@ -287,7 +287,8 @@ $('#buy').textContent='Sold out';$('#buy').disabled=true;$('#msg').textContent='
 $('.views').innerHTML=Object.keys(s.p).map(k=>`<button class="btn">${k}</button>`).join('');all('.views button').forEach(b=>b.onclick=()=>pick(b.textContent));pick(Object.keys(s.p)[0])};
 const trk=$('#track'),av=[...trk.children],so=SOLD.map((s,i)=>{const a=document.createElement('a');a.className='card photo sold';a.href='#piece';a.innerHTML=`<img src="${Object.values(s.p)[0]}" alt=""><b>Sold out</b><span>${s.n}<br>${s.u||'999 silver'}</span>`;a.onclick=()=>showSold(i);return a});
 all('.tabs button').forEach(b=>b.onclick=()=>{all('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));trk.replaceChildren(...(b.dataset.k==='s'?so:av))});
-function route(){const h=location.hash,p=h==='#piece';$('#piece').hidden=!p;$('#home').hidden=p;const t=!p&&h&&document.getElementById(h.slice(1));t?t.scrollIntoView():scrollTo(0,0);sy=scrollY}
+const DEEP={'#dragon-fairy':0,'#santa-hat-figure':1};
+function route(){const h=location.hash,d=DEEP[h],p=h==='#piece'||d!==undefined;if(d!==undefined)show(d);$('#piece').hidden=!p;$('#home').hidden=p;const t=!p&&h&&document.getElementById(h.slice(1));t?t.scrollIntoView():scrollTo(0,0);sy=scrollY}
 addEventListener('hashchange',route);route();
 $('.shop').onclick=()=>{if(location.hash==='#shop')route()};
 const z=$('#zoom');z.onclick=()=>z.classList.toggle('on');z.onmousemove=e=>{const r=z.getBoundingClientRect();$('#view').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
